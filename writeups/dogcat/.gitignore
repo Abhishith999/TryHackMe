@@ -1,0 +1,23 @@
+# Screenshots/evidence images
+*.png
+
+# Temporary HTML files from curl
+error.html
+page.html
+index.html
+
+# Decoded PHP files (generated during analysis)
+*_decoded.php
+
+# Backup scripts (target files, not ours)
+backup.sh
+
+# Shell scripts
+*.sh
+!Solve/*.py
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
