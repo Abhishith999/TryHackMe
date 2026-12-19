@@ -17,7 +17,7 @@
             function containsStr($str, $substr) {
                 return strpos($str, $substr) !== false;
             }
-	    $ext = isset($_GET["ext"]) ? $_GET["ext"] : '.php';
+            $ext = isset($_GET["ext"]) ? $_GET["ext"] : '.php';
             if(isset($_GET['view'])) {
                 if(containsStr($_GET['view'], 'dog') || containsStr($_GET['view'], 'cat')) {
                     echo 'Here you go!';
