@@ -1,0 +1,3 @@
+# LinPEAS output (truncated - 284KB original)
+# Key finding: CVE-2021-4034 (PwnKit) vulnerability detected
+# Target is vulnerable to polkit pkexec local privilege escalation
