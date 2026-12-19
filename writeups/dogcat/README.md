@@ -79,7 +79,7 @@ curl http://dogcat.thm/ -o page.html
 
 ---
 
-### Step 3: PHP filter LFI & source code disclosure
+### Step 2: PHP filter LFI & source code disclosure
 
 **What I did:** Tested `view` parameter with `dog'` → PHP error showing `include()` in `/var/www/html/index.php:24`. Used PHP filter wrapper to read source files.
 
@@ -110,7 +110,7 @@ base64 -d index.php > index_decoded.php
 
 ---
 
-### Step 4: Apache log poisoning → reverse shell
+### Step 3: Apache log poisoning → reverse shell
 
 **What I did:** Injected PHP code into User-Agent header, which gets written to Apache access log. Then included the log via LFI to execute the payload and download a reverse shell.
 
@@ -140,7 +140,7 @@ nc -lvnp 4444
 
 ---
 
-### Step 5: Flag 1 & Flag 2
+### Step 4: Flag 1 & Flag 2
 
 **What I did:** Read flags from web directory.
 
@@ -162,7 +162,7 @@ THM{LF1_t0_RC3_aec3fb}
 
 ---
 
-### Step 6: Privilege escalation via `sudo env` (GTFOBins)
+### Step 5: Privilege escalation via `sudo env` (GTFOBins)
 
 **What I did:** Ran `sudo -l` → found `(root) NOPASSWD: /usr/bin/env`. Used GTFOBins to spawn root shell.
 
@@ -181,7 +181,7 @@ sudo env /bin/sh
 
 ---
 
-### Step 7: Flag 3 (container root)
+### Step 6: Flag 3 (container root)
 
 **What I did:** Read flag in `/root`.
 
@@ -201,7 +201,7 @@ THM{D1ff3r3r3nt_3nv1ronments_874112}
 
 ---
 
-### Step 8: Container escape via cron job
+### Step 7: Container escape via cron job
 
 **What I did:** Explored `/opt/backups/` → found `backup.sh` and `backup.tar`. Cron job runs `backup.sh` as root on host. Appended reverse shell to `backup.sh` and waited for cron execution.
 
@@ -228,7 +228,7 @@ nc -lvnp 4444
 
 ---
 
-### Step 9: Flag 4 (host root)
+### Step 8: Flag 4 (host root)
 
 **What I did:** Read flag from host root directory.
 
